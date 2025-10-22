@@ -1,0 +1,40 @@
+{
+  "Processes": [
+    {
+      "name": "EXAMPLE",
+      "Extractors": {
+        "name": "pypel.extractors.Extractor"
+      },
+      "Transformers": [
+      {
+        "name": "pypel.transformers.Transformer"
+      }],
+      "Loaders": {
+        "name": "pypel.loaders.Loader",
+        "backup": false,
+        "name_export": null,
+        "dont_append_date": false,
+        "path_to_export_folder": null
+      },
+      "indice": "pypel_bulk"
+    },
+    {
+      "name": "ANOTHER_EXAMPLE",
+      "Extractors": {
+        "name": "pypel.extractors.Extractor"
+      },
+      "Transformers": [
+        {
+          "name": "pypel.transformers.Transformer"
+        },
+        {
+          "name":"pypel.transformers.ColumnStripperTransformer"
+        }
+      ],
+      "Loader": {
+        "name": "pypel.transformers.Loader"
+      },
+      "indice": "pypel_bulk_2"
+    }
+  ]
+}
