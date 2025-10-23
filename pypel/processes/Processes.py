@@ -90,7 +90,8 @@ class Process:
         """
         self.load(self.transform(self.extract(file_path)), es_indice, es_instance=es_instance)
 
-    def extract(self, file_path: Union[str, bytes, os.PathLike], **kwargs) -> DataFrame:
+    def extract(self, file_path: Union[str, bytes, os.PathLike], **kwargs
+        ) ->DataFrame:
         """
         Returns the `Dataframe` obtained from the extactor
 
@@ -101,7 +102,7 @@ class Process:
         :return: pandas.Dataframe
             the extracted Dataframe
         """
-        return self.extractor.extract(file_path, **kwargs) # noqa
+        return self.extractor.extract(file_path, **kwargs)
 
     def transform(self, dataframe: DataFrame, *args, **kwargs) -> DataFrame:
         """

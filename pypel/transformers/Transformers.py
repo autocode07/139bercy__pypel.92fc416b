@@ -214,21 +214,23 @@ class NullValuesReplacerTransformer(BaseTransformer):
 class DateFormatterTransformer(BaseTransformer):
     """Allows changing the date format of specific datetime columns"""
 
-    def transform(self, df: DataFrame, date_columns: List[str], date_format="%Y-%m-%d") -> DataFrame:
+    def transform(self, df: DataFrame, date_columns: List[str], date_format='%Y-%m-%d') -> DataFrame:
         """
         :param df: the dataframe to modify
         :param date_columns: the columns containing the datetime values to modify
         :param date_format: the desired dateformat. Defaults to yyyy-MM-dd
         :return: the modified dataframe
         """
-        df_ = df.copy()
-        for col in date_columns:
-            try:
-                df_[col] = df_[col].dt.strftime(date_format)
-            except AttributeError as e:
-                raise ValueError(f"Column {col} has non-datetime values, the columns to format must be datetimes. "
-                                 f"Please parse beforehands.") from e
-        return df_
+        # Create a copy of the dataframe to avoid modifying the original
+        modified_df = df.copy()
+    
+        # Transform each specified date column
+        for column in date_columns:
+            if column in modified_df.columns:
+                # Convert to datetime if not already, then format as string
+                modified_df[column] = pd.to_datetime(modified_df[column]).dt.strftime(date_format)
+    
+        return modified_df
 
 
 class DateParserTransformer(BaseTransformer):
