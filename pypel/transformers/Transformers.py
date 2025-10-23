@@ -208,7 +208,7 @@ class NullValuesReplacerTransformer(BaseTransformer):
         We use x != x because we want to check for both NaN & NaT at the same time, also any value that do pass this
         check should probably be taken care of anyway.
         """
-        return df.applymap(lambda x: None if x is NA or x != x else x)
+        return df.applymap(lambda x: None if x != x else x)
 
 
 class DateFormatterTransformer(BaseTransformer):
